@@ -1,0 +1,15 @@
+{
+  "name": "year-end-aekttaem",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "연말 종합 액땜 프로그램 — 사주명리 만세력 기반 물상대체 혼합백신 처방 시스템",
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js",
+    "build:pages": "node scripts/build-pages.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
