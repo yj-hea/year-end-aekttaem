@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 연말 종합 액땜 한약방 — CLI 도구
+ * 액제당(厄除堂) 한약방 — CLI 도구
  * 사용 예:
  *   node src/cli.js --birth 1990-06-18 --time 12:10 --year 2026
  *   node src/cli.js --birth 1995-11-24 --budget free --outdoor home --no-needles
@@ -50,7 +50,7 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-연말 종합 액땜 한약방 (노한의사 첩약 처방 CLI)
+액제당(厄除堂) 한약방 (연말 종합 액땜 처방 CLI)
 
 사용법:
   node src/cli.js [옵션]
@@ -79,13 +79,13 @@ export function formatMarkdownReport(result) {
   const core = hazards.coreHazards;
   const lines = [];
 
-  lines.push(`# 연말 종합 액땜 한약방 처방전`);
+  lines.push(`# 액제당(厄除堂) 한약방 처방전`);
   lines.push(`- **처방**: ${vaccine.formulaName} (\`${vaccine.lotNumber}\`)`);
   lines.push(
     `- **사주**: 시주 ${p.hour ? p.hour.hanja : '미상'} | 일주 ${p.day.hanja} | 월주 ${p.month.hanja} | 년주 ${p.year.hanja} × ${saju.meta.targetYear} 세운 ${saju.seun.hanja} (${saju.meta.zodiac}띠)`
   );
   lines.push('');
-  lines.push(`## 노한의사 진맥 소견`);
+  lines.push(`## 한의사 진맥 소견`);
   lines.push(`> “${hazards.overallGrade.summary}”`);
   lines.push('');
   lines.push(`### 올해 조심할 핵심 탈 (${core.length}가지)`);
@@ -118,7 +118,7 @@ function printConsoleReport(result) {
   const core = hazards.coreHazards;
 
   console.log('\n══════════════════════════════════════════════════════════════════');
-  console.log(` 🏮 연말 종합 액땜 한약방 처방전  [${vaccine.lotNumber}]`);
+  console.log(` 🏮 액제당(厄除堂) 한약방 처방전  [${vaccine.lotNumber}]`);
   console.log('══════════════════════════════════════════════════════════════════');
   console.log(
     ` 손님 사주 : [시] ${p.hour ? p.hour.hanja : '미상'}  [일] ${p.day.hanja}  [월] ${p.month.hanja}  [년] ${p.year.hanja}  ×  [${saju.meta.targetYear}] ${saju.seun.hanja} (${saju.meta.zodiac}띠)`
@@ -154,7 +154,7 @@ function printConsoleReport(result) {
 async function interactivePrompt() {
   const rl = readline.createInterface({ input, output });
   try {
-    console.log('\n🏮 어서 오게나, 연말 종합 액땜 한약방일세. 몇 가지만 일러주게.\n');
+    console.log('\n🏮 어서 오게나, 액제당(厄除堂) 한약방일세. 몇 가지만 일러주게.\n');
     const birthStr = (await rl.question('1. 생년월일이 어떻게 되나? (예: 1993-08-15): ')).trim();
     const calAns = (await rl.question('2. 양력인가 음력인가? [1: 양력(기본) / 2: 음력]: ')).trim();
     const calendar = calAns === '2' ? 'lunar' : 'solar';

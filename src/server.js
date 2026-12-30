@@ -121,7 +121,7 @@ if (process.argv[1] === __filename) {
   const host = process.env.HOST || '127.0.0.1';
   const server = createServer();
   server.listen(port, host, () => {
-    console.log(`\n🏮 [연말 종합 액땜 한약방] 서버가 실행되었습니다.`);
+    console.log(`\n🏮 [액제당(厄除堂) 한약방] 서버가 실행되었습니다.`);
     console.log(`   ▶ 접속 주소: http://${host}:${port}\n`);
   });
 }

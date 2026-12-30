@@ -134,7 +134,7 @@ test('HTTP 서버: 정적 파일·엔진 모듈 및 /api/diagnose 정상 응답'
     const htmlRes = await fetch(`http://127.0.0.1:${port}/`);
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
-    assert.match(html, /연말 종합 액땜 한약방/);
+    assert.match(html, /액제당\(厄除堂\) 한약방/);
 
     // 2) 브라우저용 ESM 엔진 서빙
     const engRes = await fetch(`http://127.0.0.1:${port}/engine/index.js`);

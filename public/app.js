@@ -1,5 +1,5 @@
 /**
- * 연말 종합 액땜 한약방 — 인터랙티브 클라이언트 앱
+ * 액제당(厄除堂) 한약방 — 인터랙티브 클라이언트 앱
  */
 
 import {
@@ -422,7 +422,7 @@ function renderHazardsSection() {
   el.hazardGradeBox.className = `grade-callout grade-${hazards.overallGrade.code}`;
   el.hazardGradeBox.innerHTML = `
     <div>
-      <strong>老한의사 소견 — “${escapeHtml(hazards.overallGrade.title)}”</strong>
+      <strong>한의사 소견 — “${escapeHtml(hazards.overallGrade.title)}”</strong>
       <div class="muted" style="margin-top:4px">${escapeHtml(hazards.overallGrade.summary)}</div>
     </div>
     <span class="pill-badge">액운 ${coreHazards.length}가지 → 행동 ${state.activePrescriptions.length}개로 대응</span>
@@ -851,7 +851,7 @@ function renderCertificate() {
   el.certificateSheet.innerHTML = `
     <div class="cert-top">
       <div>
-        <p class="cert-sub">연말 종합 액땜 한약방 · 物象代替 處方箋</p>
+        <p class="cert-sub">액제당(厄除堂) 한약방 · 物象代替 處方箋</p>
         <h3 class="cert-title">연말 종합 액땜 처방전</h3>
         <p class="muted">${escapeHtml(vaccine.formulaName)} · ${escapeHtml(schedule.paceShortLabel)} (${escapeHtml(vaccine.lotNumber)})</p>
       </div>
@@ -905,7 +905,7 @@ function renderCertificate() {
     </table>
 
     <div class="cert-footer">
-      <span>처방일: ${todayStr} · 연말 종합 액땜 한약방 노한의사 배상</span>
+      <span>처방일: ${todayStr} · 액제당(厄除堂) 한약방 한의사 배상</span>
       <span>* 60% 넘게 치르고 표시하면 처방전 직인이 <strong>厄除畢(액땜 끝)</strong>으로 바뀐다네.</span>
     </div>
   `;
@@ -918,13 +918,13 @@ function buildMarkdownExport() {
   const schedule = getCurrentSchedule();
   const p = saju.pillars;
   const lines = [
-    `# 연말 종합 액땜 한약방 처방전`,
+    `# 액제당(厄除堂) 한약방 처방전`,
     `- **손님**: ${state.userName || `${p.day.hanja} 일주`} (${saju.meta.zodiac}띠)`,
     `- **처방**: ${vaccine.formulaName} (\`${vaccine.lotNumber}\`)`,
     `- **일정 페이스**: ${schedule.paceLabel} (하루 최대 ${schedule.maxDayDurationText})`,
     `- **사주**: 시주 ${p.hour ? p.hour.hanja : '미상'} | 일주 ${p.day.hanja} | 월주 ${p.month.hanja} | 년주 ${p.year.hanja} × ${saju.meta.targetYear} 세운 ${saju.seun.hanja}`,
     '',
-    `## 노한의사 진맥 소견`,
+    `## 한의사 진맥 소견`,
     `> “${hazards.overallGrade.summary}”`,
     '',
     `### 올해 딱 조심할 탈 (${coreHazards.length}가지)`,
