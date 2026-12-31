@@ -14,7 +14,7 @@ import {
   HAZARD_MAP
 } from './engine/index.js';
 
-const STORAGE_KEY = 'year-end-aekttaem-progress-v2';
+const STORAGE_KEY = 'year-end-aekttaem-progress-v3';
 
 const state = {
   birthInput: null,
@@ -97,7 +97,6 @@ const el = {
   hazardGradeBox: document.getElementById('hazard-grade-box'),
   hazardsList: document.getElementById('hazards-list'),
   liveFilterBar: document.getElementById('live-filter-bar'),
-  rxKpis: document.getElementById('rx-kpis'),
   rxList: document.getElementById('rx-list'),
   certificateSheet: document.getElementById('certificate-sheet'),
   btnDownloadIcs: document.getElementById('btn-download-ics'),
@@ -232,7 +231,7 @@ function bindIntakeEvents() {
       await navigator.clipboard.writeText(md);
       showToast('처방전을 복사해 두었네. 편한 곳에 붙여두게.');
     } catch {
-      showToast('복사가 안 되는 환경이구먼. 글로 저장(.md)을 눌러보게.');
+      showToast('복사가 안 되는 환경이구먼. 파일 저장을 이용해 보게.');
     }
   });
   el.btnDownloadMd.addEventListener('click', () => {
@@ -241,10 +240,10 @@ function bindIntakeEvents() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `액땜처방전_${state.diagnosis.vaccine.lotNumber}.md`;
+    a.download = `액제당_처방전_${state.diagnosis.vaccine.lotNumber}.md`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('처방전 글 파일을 챙겨주었네.');
+    showToast('처방전 파일을 챙겨주었네.');
   });
   el.btnDownloadIcs.addEventListener('click', () => {
     const ics = buildIcsExport();
@@ -252,7 +251,7 @@ function bindIntakeEvents() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `액땜일정_${state.diagnosis.vaccine.lotNumber}.ics`;
+    a.download = `액제당_일정_${state.diagnosis.vaccine.lotNumber}.ics`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('달력 일정(.ics)을 내려받았네. 캘린더에 넣어두고 잊지 말게나.');
@@ -314,7 +313,7 @@ function executeDiagnosis() {
     renderAll();
     el.summaryBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
-    el.formError.textContent = err.message || '생년월일시를 다시 한 번 확인해 보게나.';
+    el.formError.textContent = err.message || '생년월일시를 다시 확인해 주세요.';
     el.formError.classList.remove('hidden');
   }
 }
@@ -338,11 +337,6 @@ function getCurrentCoverage() {
   return computeCoverage(state.activePrescriptions, state.diagnosis.hazards.profile, getCoreHazards());
 }
 
-function getActualCompletedCoverage() {
-  const doneList = state.activePrescriptions.filter((r) => state.completedIds.has(r.id));
-  return computeCoverage(doneList, state.diagnosis.hazards.profile, getCoreHazards());
-}
-
 function getCurrentSchedule() {
   return buildVaccinationSchedule(state.activePrescriptions, state.options.pace);
 }
@@ -359,8 +353,6 @@ function renderAll() {
 function renderSummaryBanner() {
   const { saju, vaccine } = state.diagnosis;
   const coreHazards = getCoreHazards();
-  const plannedCov = getCurrentCoverage();
-  const actualCov = getActualCompletedCoverage();
   const schedule = getCurrentSchedule();
   const doneCount = state.activePrescriptions.filter((r) => state.completedIds.has(r.id)).length;
   const totalCount = state.activePrescriptions.length;
@@ -369,10 +361,10 @@ function renderSummaryBanner() {
   const caller = state.userName ? `${state.userName} 님` : '자네';
   const statusText =
     doneCount === 0
-      ? `아래 첩약을 하나씩 치르고 표시해 보게. 액땜 기운이 차곡차곡 쌓일 걸세.`
+      ? '아래 처방을 하나씩 치르며 표시해 보게. 천천히 해도 충분하네.'
       : doneCount === totalCount
-        ? `허허, 장하네! ${saju.meta.targetYear}년 액땜 첩약을 남김없이 다 치렀구먼. 이제 맘 편히 새해를 맞게나.`
-        : `벌써 ${totalCount}첩 중 ${doneCount}첩 치렀구먼! (지금까지 핵심 탈 ${actualCov.coreProtectionPct}% 덜어냈네)`;
+        ? `허허, 장하네! ${saju.meta.targetYear}년 액땜을 남김없이 다 치렀구먼. 이제 맘 편히 새해를 맞게나.`
+        : `지금까지 ${totalCount}첩 중 ${doneCount}첩 치렀구먼. 잘 해내고 있네.`;
 
   const coreNames = coreHazards.map((h) => h.shortName).join(' · ');
 
@@ -380,30 +372,16 @@ function renderSummaryBanner() {
     <div class="hero-grid">
       <div>
         <span class="lot-pill">${escapeHtml(vaccine.lotNumber)} · ${escapeHtml(schedule.paceShortLabel)}</span>
-        <h2>“${escapeHtml(caller)}, 올해는 딱 ${coreHazards.length}가지 탈만 털고 넘어가게.”</h2>
+        <h2>“${escapeHtml(caller)}, 올해는 이 기운들만 미리 달래고 넘어가게.”</h2>
         <p class="hero-sub">
-          <strong>${escapeHtml(coreNames)}</strong> 기운을 ${totalCount}첩 처방으로 한꺼번에 달래주네.
-          하루 최대 ${escapeHtml(schedule.maxDayDurationText)}이면 충분하니 무리하지 말게나.
+          <strong>${escapeHtml(coreNames)}</strong> 기운에 맞춰 ${totalCount}첩을 지어두었네.
+          하루 최대 ${escapeHtml(schedule.maxDayDurationText)} 정도면 넉넉하니 무리하지 말게나.
         </p>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="val">${coreHazards.length}가지</span>
-            <span class="lbl">올해 조심할 핵심 탈</span>
-          </div>
-          <div class="hero-stat">
-            <span class="val">${plannedCov.coreProtectionPct}%</span>
-            <span class="lbl">처방 시 액땜 방어력</span>
-          </div>
-          <div class="hero-stat">
-            <span class="val">${schedule.sessionCount}회 분할</span>
-            <span class="lbl">하루 최대 ${escapeHtml(schedule.maxDayDurationText)}</span>
-          </div>
-        </div>
       </div>
       <div class="immunity-box">
         <div class="immunity-head">
-          <span class="title">첩약 복용(실천) 현황 (${doneCount}/${totalCount}첩)</span>
-          <span class="pct">${progressPct}%</span>
+          <span class="title">첩약 실천 현황</span>
+          <span class="pct">${doneCount} / ${totalCount}첩</span>
         </div>
         <div class="immunity-track">
           <div class="immunity-fill" style="width:${progressPct}%"></div>
@@ -425,7 +403,6 @@ function renderHazardsSection() {
       <strong>한의사 소견 — “${escapeHtml(hazards.overallGrade.title)}”</strong>
       <div class="muted" style="margin-top:4px">${escapeHtml(hazards.overallGrade.summary)}</div>
     </div>
-    <span class="pill-badge">액운 ${coreHazards.length}가지 → 행동 ${state.activePrescriptions.length}개로 대응</span>
   `;
 
   el.hazardsList.innerHTML = coreHazards
@@ -435,17 +412,15 @@ function renderHazardsSection() {
       const remedyChipsHtml =
         contributors.length > 0
           ? contributors
-              .map((ct) => {
-                const effPct = Math.round(ct.eff * 100);
-                return `
+              .map(
+                (ct) => `
                   <button type="button" class="remedy-link-chip" data-jump-rx="${ct.id}">
                     <span>${escapeHtml(ct.shortName)}</span>
-                    <span class="chip-sub">${effPct}%</span>
                   </button>
-                `;
-              })
+                `
+              )
               .join('')
-          : `<span class="muted">아래 처방 중 하나를 교체해 보강해 보게.</span>`;
+          : `<span class="muted">아래 처방에서 맞는 행동으로 바꿔 보강해 보게.</span>`;
 
       return `
         <article class="hazard-item" style="border-left: 4px solid ${h.color}">
@@ -461,7 +436,7 @@ function renderHazardsSection() {
           <p class="hazard-reason">“${escapeHtml(h.doctorLine || h.reasons[0])}”</p>
           <p class="hazard-principle"><strong>물상 요령:</strong> ${escapeHtml(h.mulsangPrinciple)}</p>
           <div class="hazard-remedy-map">
-            <span class="map-label">→ 이 행동으로 액땜하게 (클릭하면 아래 처방으로 이동)</span>
+            <span class="map-label">→ 이 행동으로 달래게</span>
             <div class="map-chips">${remedyChipsHtml}</div>
           </div>
         </article>
@@ -486,39 +461,39 @@ function renderLiveFilterBar() {
     <div class="opt-group">
       <span class="opt-title">일정 페이스</span>
       <div class="chip-row" data-opt="pace">
-        <button type="button" class="opt-chip" data-val="relaxed">여유 분산 (하루 1첩)</button>
-        <button type="button" class="opt-chip" data-val="weekend">주말 이틀</button>
-        <button type="button" class="opt-chip" data-val="month">한 달 천천히</button>
-        <button type="button" class="opt-chip" data-val="oneday">하루 몰아치기</button>
+        <button type="button" class="opt-chip" data-val="relaxed">여유롭게 나눠서 할게요</button>
+        <button type="button" class="opt-chip" data-val="weekend">주말 이틀에 할게요</button>
+        <button type="button" class="opt-chip" data-val="month">한 달 천천히 할게요</button>
+        <button type="button" class="opt-chip" data-val="oneday">하루에 몰아서 할게요</button>
       </div>
     </div>
     <div class="opt-group">
-      <span class="opt-title">첩 수</span>
+      <span class="opt-title">처방 분량</span>
       <div class="chip-row" data-opt="packSize">
-        <button type="button" class="opt-chip" data-val="3">가볍게 3첩</button>
-        <button type="button" class="opt-chip" data-val="4">알맞게 4첩</button>
-        <button type="button" class="opt-chip" data-val="5">든든히 5첩</button>
+        <button type="button" class="opt-chip" data-val="3">3첩으로 할게요</button>
+        <button type="button" class="opt-chip" data-val="4">4첩으로 할게요</button>
+        <button type="button" class="opt-chip" data-val="5">5첩으로 할게요</button>
       </div>
     </div>
     <div class="opt-group">
-      <span class="opt-title">주머니 사정</span>
+      <span class="opt-title">비용</span>
       <div class="chip-row" data-opt="budget">
-        <button type="button" class="opt-chip" data-val="any">상관없네</button>
-        <button type="button" class="opt-chip" data-val="low">3만 원 아래</button>
-        <button type="button" class="opt-chip" data-val="free">공짜만</button>
+        <button type="button" class="opt-chip" data-val="any">상관없어요</button>
+        <button type="button" class="opt-chip" data-val="low">3만 원 이하로 할게요</button>
+        <button type="button" class="opt-chip" data-val="free">무료로만 할게요</button>
       </div>
     </div>
     <div class="opt-group">
-      <span class="opt-title">움직일 형편</span>
+      <span class="opt-title">활동 범위</span>
       <div class="chip-row" data-opt="outdoor">
-        <button type="button" class="opt-chip" data-val="any">나들이 OK</button>
-        <button type="button" class="opt-chip" data-val="nearby">동네 마실</button>
-        <button type="button" class="opt-chip" data-val="home">집콕만</button>
+        <button type="button" class="opt-chip" data-val="any">멀리 나가도 괜찮아요</button>
+        <button type="button" class="opt-chip" data-val="nearby">동네 외출만 할게요</button>
+        <button type="button" class="opt-chip" data-val="home">집에서만 할게요</button>
       </div>
     </div>
     <label class="inline-check strong-check" style="margin-top:0 !important">
       <input type="checkbox" id="live-avoid-needles" ${state.options.avoidNeedles ? 'checked' : ''} />
-      <span>바늘(헌혈·침·주사) 빼기</span>
+      <span>바늘(헌혈·침·주사)은 빼주세요</span>
     </label>
   `;
 
@@ -534,10 +509,10 @@ function renderLiveFilterBar() {
         renderSummaryBanner();
         renderPrescriptionSection();
         renderCertificate();
-        showToast('알겠네, 일정을 덜 버겁게 다시 짜주었네.');
+        showToast('알겠네, 일정을 다시 짜주었네.');
       } else {
         recomputePrescription();
-        showToast('자네 형편에 맞춰 약재를 새로 달여주었네.');
+        showToast('자네 형편에 맞춰 처방을 새로 달여주었네.');
       }
     });
   });
@@ -545,7 +520,7 @@ function renderLiveFilterBar() {
   document.getElementById('live-avoid-needles').addEventListener('change', (e) => {
     state.options.avoidNeedles = e.target.checked;
     recomputePrescription();
-    showToast(e.target.checked ? '바늘 무섭다면 빼주지. 다른 약재로 바꿨네.' : '바늘 처방도 다시 넣어주었네.');
+    showToast(e.target.checked ? '바늘이 싫다면 빼주지. 다른 처방으로 바꿨네.' : '바늘 처방도 다시 넣어주었네.');
   });
 }
 
@@ -555,6 +530,7 @@ function getSwapCandidates(currentId) {
   const locRank = { home: 0, nearby: 1, any: 2 };
   const maxC = costRank[state.options.budget] ?? 2;
   const maxL = locRank[state.options.outdoor] ?? 2;
+  const coreIds = new Set(getCoreHazards().map((h) => h.id));
 
   return REMEDY_CATALOG.filter((r) => {
     if (activeIds.has(r.id) || r.id === currentId) return false;
@@ -562,7 +538,17 @@ function getSwapCandidates(currentId) {
     if (locRank[r.locationLevel] > maxL) return false;
     if (state.options.avoidNeedles && r.involvesNeedles) return false;
     return true;
-  }).slice(0, 6);
+  })
+    .map((r) => {
+      const rel = Object.entries(r.covers).reduce(
+        (acc, [hId, eff]) => acc + (coreIds.has(hId) ? eff * 2 : eff * 0.4),
+        0
+      );
+      return { r, rel };
+    })
+    .sort((a, b) => b.rel - a.rel)
+    .slice(0, 10)
+    .map((x) => x.r);
 }
 
 function enrichRemedyForDisplay(remedy) {
@@ -581,37 +567,16 @@ function enrichRemedyForDisplay(remedy) {
   return {
     ...remedy,
     valence: Object.keys(remedy.covers).length,
-    valenceLabel: `${Object.keys(remedy.covers).length}가지 액땜 겸용`,
     matchedHazards
   };
 }
 
 function renderPrescriptionSection() {
-  const cov = getCurrentCoverage();
   const schedule = getCurrentSchedule();
-
-  el.rxKpis.innerHTML = `
-    <div class="kpi-box">
-      <div class="k-val">${cov.coreProtectionPct}%</div>
-      <div class="k-lbl">핵심 탈 ${cov.totalCoreCount}가지 방어력</div>
-    </div>
-    <div class="kpi-box">
-      <div class="k-val">${state.activePrescriptions.length}첩 처방</div>
-      <div class="k-lbl">${cov.coveredCoreCount}/${cov.totalCoreCount}가지 핵심 탈 모두 달램</div>
-    </div>
-    <div class="kpi-box">
-      <div class="k-val">${schedule.sessionCount}회 분할</div>
-      <div class="k-lbl">${escapeHtml(schedule.paceShortLabel)}</div>
-    </div>
-    <div class="kpi-box">
-      <div class="k-val">하루 최대 ${schedule.maxDayDurationText}</div>
-      <div class="k-lbl">전부 합쳐도 ${schedule.totalDurationText}</div>
-    </div>
-  `;
 
   const bannerHtml = `
     <div class="pace-banner">
-      <strong>🍵 한의사 당부 (${escapeHtml(schedule.paceShortLabel)})</strong> — “${escapeHtml(schedule.paceDesc)}”
+      <strong>🍵 한의사 당부</strong> — “${escapeHtml(schedule.paceDesc)}”
     </div>
     ${schedule.warnings
       .map((w) => `<div class="pace-warning">⚠ “${escapeHtml(w)}”</div>`)
@@ -633,7 +598,6 @@ function renderPrescriptionSection() {
                   <div class="rx-meta-row">
                     <span class="time-badge">${escapeHtml(rx.scheduleLabel || rx.timeLabel)}</span>
                     <span class="code-badge">${escapeHtml(rx.vaccineCode)}</span>
-                    <span class="valence-badge">${escapeHtml(rx.valenceLabel)}</span>
                     <span class="effort-badge">${escapeHtml(rx.effort.label)}</span>
                   </div>
                   <h3 class="rx-title">${escapeHtml(rx.name)}</h3>
@@ -643,20 +607,20 @@ function renderPrescriptionSection() {
                 </div>
                 <div class="rx-actions-col">
                   <button type="button" class="btn-done-toggle ${isDone ? 'checked' : ''}" data-action="toggle" data-id="${rx.id}">
-                    ${isDone ? '✓ 이 첩 치렀네' : '○ 치르고 표시하기'}
+                    ${isDone ? '✓ 완료했어요' : '○ 완료 표시할게요'}
                   </button>
                   <button type="button" class="btn-swap" data-action="swap-open" data-id="${rx.id}">
-                    ${swapOpen ? '닫기' : '다른 처방으로 바꾸기'}
+                    ${swapOpen ? '닫을게요' : '다른 행동으로 바꿀게요'}
                   </button>
                 </div>
               </div>
 
               <div class="rx-tags">
                 ${rx.matchedHazards
-                  .slice(0, 4)
+                  .slice(0, 3)
                   .map(
                     (m) =>
-                      `<span class="cover-tag">${m.isCore ? '★ ' : ''}${escapeHtml(m.shortName)} <strong>${m.effPct}%</strong></span>`
+                      `<span class="cover-tag">${m.isCore ? '★ ' : ''}${escapeHtml(m.shortName)}</span>`
                   )
                   .join('')}
               </div>
@@ -667,7 +631,7 @@ function renderPrescriptionSection() {
               ${
                 swapOpen
                   ? `<div class="swap-drawer">
-                      <p class="swap-drawer-title">이 처방이 영 내키지 않으면 아래 약재 중 하나로 갈아보게:</p>
+                      <p class="swap-drawer-title">대신할 행동을 골라주세요:</p>
                       <div class="swap-options">
                         ${
                           swapCands.length > 0
@@ -675,13 +639,13 @@ function renderPrescriptionSection() {
                                 .map(
                                   (c) => `
                                   <button type="button" class="swap-opt-btn" data-action="swap-pick" data-old-id="${rx.id}" data-new-id="${c.id}">
-                                    <strong>${escapeHtml(c.shortName)}</strong> (${Object.keys(c.covers).length}가지 겸용)<br />
+                                    <strong>${escapeHtml(c.shortName)}</strong><br />
                                     <span class="muted">${escapeHtml(c.costLabel)} · ${escapeHtml(c.locationLabel)} · 약 ${c.durationMin}분</span>
                                   </button>
                                 `
                                 )
                                 .join('')
-                            : `<span class="muted">지금 고른 조건에선 바꿀 만한 다른 약재가 없구먼.</span>`
+                            : `<span class="muted">현재 조건에서 바꿀 수 있는 다른 행동이 없구먼.</span>`
                         }
                       </div>
                     </div>`
@@ -734,7 +698,7 @@ function renderPrescriptionSection() {
           state.activePrescriptions[idx] = enrichRemedyForDisplay(replacement);
           state.openSwapId = null;
           renderAll();
-          showToast(`'${replacement.shortName}' 처방으로 싹 바꿔주었네.`);
+          showToast(`'${replacement.shortName}' 처방으로 바꿔주었네.`);
         }
       }
     });
@@ -749,7 +713,7 @@ function renderPillarCard(pillar, title, extraClass = '') {
         <span class="pillar-tengod">시간 미상</span>
         <div class="glyph-box glyph-unknown"><span class="glyph-hanja">?</span><span class="glyph-ko">모름</span></div>
         <div class="glyph-box glyph-unknown"><span class="glyph-hanja">?</span><span class="glyph-ko">모름</span></div>
-        <span class="hidden-stems">시주 빼고 짚었네</span>
+        <span class="hidden-stems">시주 제외</span>
       </div>
     `;
   }
@@ -843,7 +807,7 @@ function renderCertificate() {
   const mappingRows = coreHazards
     .map((h) => {
       const c = cov.byHazard[h.id];
-      const actions = c.contributors.map((ct) => ct.shortName).join(', ') || '보강 처방 권장';
+      const actions = c.contributors.map((ct) => ct.shortName).join(', ') || '맞춤 행동 보강 권장';
       return `<li><strong>${escapeHtml(h.name)}</strong> → ${escapeHtml(actions)}</li>`;
     })
     .join('');
@@ -871,14 +835,14 @@ function renderCertificate() {
     </div>
 
     <div class="cert-map-box">
-      <p class="cert-map-title">① 내게 걸린 액운 → 대응 액땜 행동</p>
+      <p class="cert-map-title">① 내게 걸린 액운과 대응 행동</p>
       <ul class="cert-map-list">${mappingRows}</ul>
     </div>
 
     <table class="cert-table">
       <thead>
         <tr>
-          <th style="width:140px">언제 치를까</th>
+          <th style="width:140px">권장 시기</th>
           <th style="width:74px">첩명</th>
           <th>액땜 행동 처방</th>
           <th>대응하는 액운</th>
@@ -896,7 +860,7 @@ function renderCertificate() {
                 <td><strong>${escapeHtml(rx.vaccineCode)}</strong></td>
                 <td><strong>${escapeHtml(rx.name)}</strong></td>
                 <td>${escapeHtml(covText)}</td>
-                <td>${done ? '<strong style="color:var(--celadon)">✓ 치렀네</strong>' : '<span class="muted">예정</span>'}</td>
+                <td>${done ? '<strong style="color:var(--celadon)">✓ 완료</strong>' : '<span class="muted">예정</span>'}</td>
               </tr>
             `;
           })
@@ -906,7 +870,7 @@ function renderCertificate() {
 
     <div class="cert-footer">
       <span>처방일: ${todayStr} · 액제당(厄除堂) 한약방 한의사 배상</span>
-      <span>* 60% 넘게 치르고 표시하면 처방전 직인이 <strong>厄除畢(액땜 끝)</strong>으로 바뀐다네.</span>
+      <span>실천을 마치고 완료 표시를 남기면 <strong>厄除畢(액땜 끝)</strong> 도장이 찍힙니다.</span>
     </div>
   `;
 }
@@ -927,19 +891,20 @@ function buildMarkdownExport() {
     `## 한의사 진맥 소견`,
     `> “${hazards.overallGrade.summary}”`,
     '',
-    `### 올해 딱 조심할 탈 (${coreHazards.length}가지)`,
+    `### 올해 내게 걸린 액운과 대응 행동`,
     ...coreHazards.map((h) => {
       const c = cov.byHazard[h.id];
-      return `- **${h.name}** (처방 시 ${c.protectionPct}% 덜어냄): “${h.doctorLine}”`;
+      const actions = c.contributors.map((ct) => ct.shortName).join(', ');
+      return `- **${h.name}** → ${actions}\n  - “${h.doctorLine}”`;
     }),
     '',
-    `## 나눠 치를 액땜 첩약 처방전`,
+    `## 나눠 치를 액땜 처방전`,
     ...schedule.sessions.flatMap((s) => [
       `\n### ${s.title}`,
       ...s.items.map((rx) => {
         const mark = state.completedIds.has(rx.id) ? 'x' : ' ';
-        const tags = rx.matchedHazards.slice(0, 3).map((m) => `${m.shortName}(${m.effPct}%)`).join(', ');
-        return `- [${mark}] **${rx.name}** (${rx.vaccineCode} · ${rx.locationLabel} · ${rx.costLabel} · 약 ${rx.durationMin}분)\n  - 달래는 탈: ${tags}\n  - 한의사 한마디: “${rx.mulsangWhy}”`;
+        const tags = rx.matchedHazards.slice(0, 3).map((m) => m.shortName).join(', ');
+        return `- [${mark}] **${rx.name}** (${rx.vaccineCode} · ${rx.locationLabel} · ${rx.costLabel} · 약 ${rx.durationMin}분)\n  - 대응 액운: ${tags}\n  - 한의사 한마디: “${rx.mulsangWhy}”`;
       })
     ])
   ];
@@ -993,7 +958,7 @@ function buildIcsExport() {
       const baseHour = slotHour[rx.timeSlot] ?? 19;
       start.setHours(baseHour + (schedule.pace === 'oneday' ? 0 : iIdx * 2), 0, 0, 0);
       const end = new Date(start.getTime() + Math.max(30, rx.durationMin) * 60000);
-      const covList = rx.matchedHazards.slice(0, 3).map((m) => `${m.shortName}(${m.effPct}%)`).join(', ');
+      const covList = rx.matchedHazards.slice(0, 3).map((m) => m.shortName).join(', ');
       events.push(
         [
           'BEGIN:VEVENT',
@@ -1001,9 +966,9 @@ function buildIcsExport() {
           `DTSTAMP:${fmtLocal(new Date())}`,
           `DTSTART:${fmtLocal(start)}`,
           `DTEND:${fmtLocal(end)}`,
-          `SUMMARY:[액땜 ${session.badge}] ${esc(rx.shortName)}`,
+          `SUMMARY:[액제당 ${session.badge}] ${esc(rx.shortName)}`,
           `LOCATION:${esc(rx.locationLabel)}`,
-          `DESCRIPTION:${esc(`달래는 탈: ${covList}\n한의사 처방: ${rx.mulsangWhy}\n한마디 팁: ${rx.actionTip}`)}`,
+          `DESCRIPTION:${esc(`대응 액운: ${covList}\n한의사 처방: ${rx.mulsangWhy}\n한마디 팁: ${rx.actionTip}`)}`,
           'END:VEVENT'
         ].join('\r\n')
       );
@@ -1016,7 +981,7 @@ function buildIcsExport() {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Year-End Aekttaem Apothecary//KO',
+    'PRODID:-//Aekjedang Apothecary//KO',
     'CALSCALE:GREGORIAN',
     ...events,
     'END:VCALENDAR'

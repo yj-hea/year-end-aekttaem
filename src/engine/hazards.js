@@ -364,20 +364,19 @@ export function analyzeHazards(saju) {
   const overallRiskIndex = clamp(Math.round(topAvg), 20, 96);
 
   const coreNames = coreHazards.map((h) => `'${h.shortName}'`).join(', ');
-  const countKo = ['', '한', '두', '세', '네'][coreHazards.length] || `${coreHazards.length}`;
 
   let overallGrade;
   if (overallRiskIndex >= 72) {
     overallGrade = {
       code: 'RED',
       title: '올해는 꼭 액을 좀 떼고 넘어가게',
-      summary: `허허, 맥을 짚어보니 올해는 딱 ${countKo} 가지 — ${coreNames} 기운이 도드라지는구먼. 겁낼 건 없고, 아래 처방대로 며칠에 나눠 미리 치러두면 큰 탈 없이 훌쩍 넘어갈 걸세.`
+      summary: `허허, 맥을 짚어보니 올해는 ${coreNames} 기운이 유독 도드라지는구먼. 겁낼 건 없고, 아래 처방대로 편한 날 나눠 미리 치러두면 큰 탈 없이 훌쩍 넘어갈 걸세.`
     };
   } else if (overallRiskIndex >= 52) {
     overallGrade = {
       code: 'AMBER',
       title: '가볍게 액땜 몇 첩 지어두면 든든하네',
-      summary: `전체적으론 괜찮은데 ${coreNames} 쪽으로 기운이 살짝 몰렸구먼. 굳이 애쓰지 말고 아래 처방 몇 가지만 편한 날 골라 치러두고 새해를 맞게나.`
+      summary: `전체적으론 무난한데 ${coreNames} 쪽으로 기운이 살짝 몰렸구먼. 억지로 애쓰지 말고 아래 처방만 천천히 치러두고 새해를 맞게나.`
     };
   } else {
     overallGrade = {

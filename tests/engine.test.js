@@ -8,7 +8,7 @@ import {
   solarToLunar,
   getYearSolarTerms
 } from '../src/engine/calendar.js';
-import { runFullDiagnosis } from '../src/engine/index.js';
+import { runFullDiagnosis, REMEDY_CATALOG } from '../src/engine/index.js';
 import { createServer } from '../src/server.js';
 
 test('천문 만세력: 기준일 60갑자 일주 및 연주 정확성', () => {
@@ -64,7 +64,8 @@ test('세운 상호작용: 1995 을해생 2026 눌삼재 및 1984 갑자생 자�
 test('혼합백신 최적화: 핵심 탈 2~4개 엄선 및 제약조건(공짜·집콕·바늘제외) 준수', () => {
   const birth = { year: 1990, month: 6, day: 18, hour: 12, minute: 10, targetYear: 2026 };
 
-  // 표준 4첩 처방 & 핵심 탈 2~4개 엄선
+  // 표준 4첩 처방 & 핵심 탈 2~4개 엄선 & 풍부한 액땜 행동 카탈로그 확인
+  assert.ok(REMEDY_CATALOG.length >= 45, '액땜 행동 카탈로그가 45종 이상이어야 함');
   const standard = runFullDiagnosis(birth, { packSize: 4, budget: 'any', outdoor: 'any', avoidNeedles: false });
   assert.ok(
     standard.hazards.coreHazards.length >= 2 && standard.hazards.coreHazards.length <= 4,
