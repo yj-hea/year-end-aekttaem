@@ -346,6 +346,67 @@ body {
   white-space: nowrap;
 }
 
+.year-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.year-picker-row input {
+  width: 112px !important;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ganji-pill {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+  border: 1px solid rgba(200, 62, 43, 0.25);
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.quick-year-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-mini-year {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-mini-year:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+  background: var(--brass-soft);
+}
+
+.tradition-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--celadon-soft);
+  color: var(--celadon);
+}
+
+.tradition-badge.is-modern {
+  background: #ede9f6;
+  color: #5b428a;
+}
+
 .time-controls {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,7 @@
 /**
  * 연말 종합 액땜 프로그램 — 통합 엔진 진입점
  */
+import { yearToGanZhi } from './calendar.js';
 import { calculateSaju, ELEMENTS, ELEMENTS_HANJA, ELEMENT_COLORS, SHICHEN_LIST } from './saju.js';
 import { analyzeHazards, HAZARD_CATALOG, HAZARD_MAP } from './hazards.js';
 import {
@@ -12,6 +13,7 @@ import {
 } from './vaccine.js';
 
 export {
+  yearToGanZhi,
   calculateSaju,
   analyzeHazards,
   prescribeVaccine,

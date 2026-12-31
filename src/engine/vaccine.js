@@ -60,7 +60,7 @@ export const REMEDY_CATALOG = [
     involvesNeedles: true,
     mulsangWhy: '아파서 실려 가기 전에 멀쩡할 때 의원 문턱을 먼저 밟아두는 게 병액 떼는 정석일세. 잇몸 피 살짝 비치고 채혈 한 번 하면 혈광도 덤으로 치르네.',
     actionTip: '올해 치과 보험 스케일링은 해 넘기면 날아가니 연말 전에 얼른 다녀오게나.',
-    covers: { bleeding: 0.86, health_vitality: 0.94, wealth_loss: 0.45 }
+    covers: { bleeding: 0.86, health_vitality: 0.94 }
   },
   {
     id: 'dental_scaling_only',
@@ -222,7 +222,7 @@ export const REMEDY_CATALOG = [
     involvesNeedles: false,
     mulsangWhy: '길 위에서 놀랄 기운이 비칠 땐 타는 것과 신는 것부터 손보는 법일세. 미리 푼돈 들여 고쳐두면 큰 사고 막고 다칠 탈까지 비껴가지.',
     actionTip: '차가 없으면 매일 신는 운동화 깨끗이 빨고 깔창만 새 걸로 갈아도 충분하네.',
-    covers: { travel_traffic: 0.88, wealth_loss: 0.56, bleeding: 0.50 }
+    covers: { travel_traffic: 0.88, bleeding: 0.50 }
   },
   {
     id: 'shred_docs_cleanup',
@@ -258,7 +258,7 @@ export const REMEDY_CATALOG = [
     involvesNeedles: false,
     mulsangWhy: '불기운이 센 해엔 집 안 전선부터 살펴야 탈이 없네. 낡은 콘센트 먼지 싹 털어내고, 몸에도 시원한 물 여덟 잔 부어 넣어 열기를 식히게.',
     actionTip: '책상 옆에 큰 물병 하나 갖다 두고 틈틈이 비우는 것만으로도 화기가 한결 누그러지네.',
-    covers: { fire_burnout: 0.90, health_vitality: 0.56, wealth_loss: 0.44 }
+    covers: { fire_burnout: 0.90, health_vitality: 0.56 }
   },
   {
     id: 'temple_incense_meditation',
@@ -330,7 +330,7 @@ export const REMEDY_CATALOG = [
     involvesNeedles: true,
     mulsangWhy: '주사 바늘 한 방으로 피 볼 탈도 미리 치르고, 겨울 감기 병액까지 진짜로 막아주니 이만한 일거양득 처방이 어디 있겠나.',
     actionTip: '집에 굴러다니는 기한 지난 약은 싹 버리고 새 반창고 하나 사다 넣어두게.',
-    covers: { health_vitality: 0.94, bleeding: 0.76, wealth_loss: 0.42 }
+    covers: { health_vitality: 0.94, bleeding: 0.76 }
   },
   {
     id: 'book_donate_class',
@@ -348,7 +348,7 @@ export const REMEDY_CATALOG = [
     involvesNeedles: false,
     mulsangWhy: '문서운이 흔들릴 땐 묵은 책 몇 권 흘려보내고 새 공부를 들이는 게 정석일세. 허탈한 마음도 무언가 새로 배우면 금세 차오르지.',
     actionTip: '책장에 먼지 쌓인 책 세 권만 골라 기증하고, 새해에 쓸 공책 한 권 사두게나.',
-    covers: { document_career: 0.86, mental_ghost: 0.60, wealth_loss: 0.46 }
+    covers: { document_career: 0.86, mental_ghost: 0.60 }
   },
   {
     id: 'volunteer_service',
@@ -871,8 +871,157 @@ export const REMEDY_CATALOG = [
     mulsangWhy: '얼굴에 걸린 자잘한 점 하나 빼거나 눈썹칼로 단정히 다듬는 것도 옛날부터 작은 쇠·불 기운을 미리 치러 큰 흉터를 막는 영리한 물상대체라네.',
     actionTip: '인상이 환해지면 괜히 시비 걸어올 사람도 한 발 물러서는 법일세.',
     covers: { bleeding: 0.68, shame: 0.64, mental_ghost: 0.52 }
+  },
+  {
+    id: 'bumper_car_bump',
+    vaccineCode: '충돌첩',
+    name: '놀이공원·오락실 범퍼카 타며 일부러 쿵 부딪혀보기',
+    shortName: '범퍼카 타고 쿵 부딪히기',
+    category: '역마·충돌',
+    costLevel: 'low',
+    costLabel: '5천~1.5만 원',
+    locationLevel: 'nearby',
+    locationLabel: '놀이공원·실내 테마파크',
+    timeSlot: 'afternoon',
+    timeLabel: '오후',
+    durationMin: 40,
+    involvesNeedles: false,
+    mulsangWhy: '차 몰다 찧는 탈이 비칠 땐 범퍼카 타고 안전하게 몇 번 들이받아 보는 게 제일 영리한 물상대체일세. 충돌하는 맛을 미리 봤으니 길 위 사고가 비껴가지.',
+    actionTip: '허리 무리 안 가게 안전벨트 잘 매고, 웃으면서 가볍게 한두 번만 부딪혀보게나.',
+    covers: { travel_traffic: 0.92, bleeding: 0.56, fire_burnout: 0.50, mental_ghost: 0.54 }
+  },
+  {
+    id: 'soft_mat_fall',
+    vaccineCode: '낙상첩',
+    name: '두꺼운 이불이나 푹신한 매트 위에 일부러 철푸덕 드러눕기',
+    shortName: '푹신한 매트 위에 드러눕기',
+    category: '집콕·낙상',
+    costLevel: 'free',
+    costLabel: '공짜',
+    locationLevel: 'home',
+    locationLabel: '집 (침대·요가매트)',
+    timeSlot: 'evening',
+    timeLabel: '저녁',
+    durationMin: 10,
+    involvesNeedles: false,
+    mulsangWhy: '길바닥에 넘어져 다칠 탈이 비칠 땐 푹신한 이불 깔고 제 발로 철푸덕 한 번 드러누워 보게. 몸이 바닥에 닿는 시늉만 안전하게 치러도 낙상 액이 빠진다네.',
+    actionTip: '드러누운 김에 5분만 천장 보며 깊게 숨 고르면 지친 기력까지 덤으로 올라오지.',
+    covers: { bleeding: 0.72, health_vitality: 0.62, mental_ghost: 0.56 }
+  },
+  {
+    id: 'candle_blow_out',
+    vaccineCode: '촛불첩',
+    name: '작은 초 하나 켜서 잠시 바라보다 후 불어 끄기',
+    shortName: '촛불 켜고 후 불어 끄기',
+    category: '집콕·화기',
+    costLevel: 'free',
+    costLabel: '공짜',
+    locationLevel: 'home',
+    locationLabel: '집',
+    timeSlot: 'evening',
+    timeLabel: '저녁',
+    durationMin: 10,
+    involvesNeedles: false,
+    mulsangWhy: '불기운이나 화재 탈이 엿보일 땐 작은 초 하나 켜서 불이 피었다 꺼지는 모양을 안전하게 미리 치러두게. 불씨를 내 손으로 잠재웠으니 큰 화가 비껴간다네.',
+    actionTip: '불을 완전히 끈 뒤 창문을 잠깐 열어 연기까지 내보내면 속의 답답함도 싹 가시지.',
+    covers: { fire_burnout: 0.88, mental_ghost: 0.70, relationship: 0.48 }
+  },
+  {
+    id: 'paper_house_water',
+    vaccineCode: '침수첩',
+    name: '세면대나 욕조에 물 받고 종이집 띄워 살짝 적시기',
+    shortName: '물에 종이집 살짝 적시기',
+    category: '집콕·수기',
+    costLevel: 'free',
+    costLabel: '공짜',
+    locationLevel: 'home',
+    locationLabel: '집 욕실',
+    timeSlot: 'evening',
+    timeLabel: '저녁',
+    durationMin: 15,
+    involvesNeedles: false,
+    mulsangWhy: '물 난리나 집안 습기·화기 탈이 스칠 땐 작은 종이집 하나 접어 세면대 물에 살짝 적셔보게. 집이 물에 젖는 흉내를 미리 냈으니 주거 탈과 열기가 누그러지네.',
+    actionTip: '적신 종이는 깔끔히 버리고, 욕실 배수구 머리카락만 한 번 치워두면 금상첨화일세.',
+    covers: { fire_burnout: 0.80, document_career: 0.60, mental_ghost: 0.64, health_vitality: 0.48 }
+  },
+  {
+    id: 'hard_puzzle_fail',
+    vaccineCode: '난제첩',
+    name: '어려운 퍼즐·스도쿠 도전해서 일부러 한 번 막혀보기',
+    shortName: '어려운 퍼즐 도전해 막혀보기',
+    category: '집콕·문서',
+    costLevel: 'free',
+    costLabel: '공짜',
+    locationLevel: 'home',
+    locationLabel: '집 (종이·앱)',
+    timeSlot: 'evening',
+    timeLabel: '저녁',
+    durationMin: 25,
+    involvesNeedles: false,
+    mulsangWhy: '일이나 시험에서 삐끗할 탈이 보일 땐 괜히 중요한 자리에서 막히지 말고, 어려운 퍼즐 붙잡고 일부러 한 번 헤매보게. 실패 맛을 미리 보면 본판에선 술술 풀리지.',
+    actionTip: '못 풀고 내려놓아도 전혀 상관없네. "미리 한 번 막혔다" 하고 웃어넘기면 약발이 서네.',
+    covers: { document_career: 0.86, shame: 0.56, mental_ghost: 0.58 }
+  },
+  {
+    id: 'game_graceful_loss',
+    vaccineCode: '패배첩',
+    name: '온라인 게임·보드게임 한 판 붙고 쿨하게 패배 인정하기',
+    shortName: '게임 한 판 지고 쿨하게 인정',
+    category: '집콕·구설',
+    costLevel: 'free',
+    costLabel: '공짜',
+    locationLevel: 'home',
+    locationLabel: '집 (폰·PC·식탁)',
+    timeSlot: 'evening',
+    timeLabel: '저녁',
+    durationMin: 25,
+    involvesNeedles: false,
+    mulsangWhy: '구설이나 시비, 체면 구길 기운이 낄 땐 게임 한 판에서 쿨하게 져주고 "잘하시네요" 한마디 건네보게. 남한테 밀리고 평가받는 기운을 가볍게 털어버리는 법일세.',
+    actionTip: '졌다고 열내면 액땜이 아니라 화병이라네. 깔끔하게 박수 치고 끝내는 게 핵심이지.',
+    covers: { legal_gossip: 0.84, shame: 0.78, relationship: 0.62, document_career: 0.52 }
+  },
+  {
+    id: 'delete_unused_files',
+    vaccineCode: '소실첩',
+    name: '안 쓰는 파일·스크린샷 몽땅 지우고 휴지통 비우기',
+    shortName: '안 쓰는 파일 삭제 + 휴지통 비우기',
+    category: '집콕·데이터',
+    costLevel: 'free',
+    costLabel: '공짜',
+    locationLevel: 'home',
+    locationLabel: '집 (폰·PC)',
+    timeSlot: 'anytime',
+    timeLabel: '틈새 시간',
+    durationMin: 20,
+    involvesNeedles: false,
+    mulsangWhy: '중요한 문서나 자료가 날아갈 탈이 보일 땐 쓸모없는 스크린샷과 묵은 파일을 제 손으로 몽땅 지워버리게. 자료 소실의 흉내를 미리 치러두면 진짜 소중한 파일은 무사하네.',
+    actionTip: '지운 김에 진짜 중요한 사진이나 문서 하나만 클라우드에 백업해 두면 빈틈이 없지.',
+    covers: { document_career: 0.88, wealth_loss: 0.52, mental_ghost: 0.56 }
   }
 ];
+
+const TRADITIONAL_REMEDY_IDS = new Set([
+  'blood_donation',
+  'public_bath_cold',
+  'dental_checkup_blood',
+  'free_giveaway_donate',
+  'haircut_makeover',
+  'civic_office_tax',
+  'acupuncture_clinic',
+  'treat_friends_apology',
+  'temple_incense_meditation',
+  'volunteer_service',
+  'home_bath_salt_reset',
+  'closet_10_new_socks',
+  'red_bean_cold_rinse',
+  'feed_winter_animals',
+  'ear_or_skin_minor_care',
+  'home_grooming_discard'
+]);
+
+for (const item of REMEDY_CATALOG) {
+  item.tradition = TRADITIONAL_REMEDY_IDS.has(item.id) ? '전통 비방' : '현대 신방';
+}
 
 const COST_RANK = { free: 0, low: 1, any: 2 };
 const LOC_RANK = { home: 0, nearby: 1, any: 2 };
@@ -1162,10 +1311,14 @@ export function computeCoverage(selectedRemedies, hazardProfile, coreHazards = n
 
 /**
  * 맞춤형 액땜 첩약(혼합백신) 처방 최적화
+ * - packSize: 'auto' (기본: 핵심 액운이 충분히 덮이면 2~3첩에서 자동 종료)
+ *           | 'extra' (자동 최소 첩수 + 1첩 보강)
+ *           | 숫자 (명시적 첩수 지정)
+ * - 시간·비용 효율을 함께 반영한 가중 집합 덮개(Set Cover)
  */
 export function prescribeVaccine(saju, hazardReport, options = {}) {
   const {
-    packSize = 4,
+    packSize = 'auto',
     budget = 'any',
     outdoor = 'any',
     avoidNeedles = false,
@@ -1182,7 +1335,12 @@ export function prescribeVaccine(saju, hazardReport, options = {}) {
     return true;
   });
 
-  const targetCount = Math.min(packSize, candidates.length);
+  const isAuto = packSize === 'auto' || packSize === 'extra';
+  const maxSteps = isAuto
+    ? Math.min(packSize === 'extra' ? 4 : 3, candidates.length)
+    : Math.min(Number(packSize) || 3, candidates.length);
+  const hardFallbackCap = Math.min(4, candidates.length);
+
   const profile = hazardReport.profile;
   const coreHazards = hazardReport.coreHazards || profile.slice(0, 3);
   const coreIdSet = new Set(coreHazards.map((h) => h.id));
@@ -1190,7 +1348,7 @@ export function prescribeVaccine(saju, hazardReport, options = {}) {
   // 내게 걸린 핵심 탈 2~4개에 집중 가중치 부여 (보조 탈은 덤으로 커버)
   const weights = {};
   for (const h of profile) {
-    weights[h.id] = Math.pow(h.score, 1.35) * (coreIdSet.has(h.id) ? 2.4 : 0.45);
+    weights[h.id] = Math.pow(h.score, 1.35) * (coreIdSet.has(h.id) ? 3.0 : 0.3);
   }
 
   const missProb = {};
@@ -1200,14 +1358,33 @@ export function prescribeVaccine(saju, hazardReport, options = {}) {
   const usedSlots = new Set();
   const remaining = [...candidates];
 
-  for (let step = 0; step < targetCount; step++) {
+  const COST_EFF_PENALTY = { free: 0.0, low: 0.1, any: 0.26 };
+
+  const loopLimit = isAuto ? hardFallbackCap : maxSteps;
+
+  for (let step = 0; step < loopLimit; step++) {
+    // 자동 최소 효율 중단 조건: 핵심 탈이 이미 고르게 덮였으면 불필요한 과처방 중단
+    if (isAuto && selected.length >= 2) {
+      const coreProts = coreHazards.map((h) => Math.min(0.98, 1 - missProb[h.id]));
+      const minCoreProt = Math.min(...coreProts);
+      const avgCoreProt = coreProts.reduce((a, b) => a + b, 0) / coreProts.length;
+
+      if (packSize === 'auto') {
+        if (minCoreProt >= 0.62 && avgCoreProt >= 0.78) break;
+        if (selected.length >= 3 && minCoreProt >= 0.45) break;
+      } else if (packSize === 'extra') {
+        if (selected.length >= 3 && minCoreProt >= 0.72 && avgCoreProt >= 0.85) break;
+        if (selected.length >= 4) break;
+      }
+    }
+
     let bestIdx = -1;
-    let bestGain = -Infinity;
+    let bestScore = -Infinity;
 
     for (let i = 0; i < remaining.length; i++) {
       const cand = remaining[i];
       let gain = 0;
-      let coveredTargets = 0;
+      let coreGainCount = 0;
 
       for (const h of profile) {
         const eff = cand.covers[h.id] || 0;
@@ -1215,27 +1392,35 @@ export function prescribeVaccine(saju, hazardReport, options = {}) {
         const prevProt = Math.min(0.98, 1 - missProb[h.id]);
         const nextProt = Math.min(0.98, 1 - missProb[h.id] * (1 - eff));
         const delta = nextProt - prevProt;
-        gain += weights[h.id] * delta;
-        if (delta >= 0.15) coveredTargets += 1;
+        // 아직 덜 덮인 핵심 탈을 채우는 행동에 강한 우선순위
+        const uncoveredBoost = coreIdSet.has(h.id) && prevProt < 0.5 ? 1.55 : 1.0;
+        gain += weights[h.id] * delta * uncoveredBoost;
+        if (coreIdSet.has(h.id) && delta >= 0.2) coreGainCount += 1;
       }
 
-      gain *= 1 + Math.max(0, coveredTargets - 1) * 0.04;
+      // 복합 커버 보너스 (한 행동으로 핵심 탈 2개 이상 동시에 덮을 때 우대)
+      gain *= 1 + Math.max(0, coreGainCount - 1) * 0.12;
       if (!usedSlots.has(cand.timeSlot)) gain *= 1.02;
 
-      // 비슷한 효능의 약재가 많을 때 사주에 따라 다양한 행동이 골고루 처방되도록 미세 변주
+      // 시간·비용 효율 반영 (같은 액운을 막는다면 짧고 부담 적은 행동 우선)
+      const timePenalty = Math.min(0.42, cand.durationMin / 240);
+      const costPenalty = COST_EFF_PENALTY[cand.costLevel] ?? 0.1;
+      let effScore = gain / (1 + timePenalty + costPenalty);
+
+      // 비슷한 효능일 때 사주에 따라 55종 약재가 골고루 처방되도록 미세 변주
       const seedHash =
         (saju.pillars.day.index * 37 + saju.pillars.month.index * 19 + cand.id.length * 13 + i * 7) % 17;
-      gain *= 0.96 + (seedHash / 17) * 0.08;
+      effScore *= 0.96 + (seedHash / 17) * 0.08;
 
       if (
         (cand.id === 'dental_scaling_only' && selected.some((s) => s.id === 'dental_checkup_blood')) ||
         (cand.id === 'dental_checkup_blood' && selected.some((s) => s.id === 'dental_scaling_only'))
       ) {
-        gain *= 0.25;
+        effScore *= 0.25;
       }
 
-      if (gain > bestGain) {
-        bestGain = gain;
+      if (effScore > bestScore) {
+        bestScore = effScore;
         bestIdx = i;
       }
     }
@@ -1257,7 +1442,6 @@ export function prescribeVaccine(saju, hazardReport, options = {}) {
     selected.push({
       ...picked,
       valence: Object.keys(picked.covers).length,
-      valenceLabel: `${Object.keys(picked.covers).length}가지 액땜 겸용`,
       matchedHazards
     });
     usedSlots.add(picked.timeSlot);
@@ -1285,16 +1469,16 @@ export function prescribeVaccine(saju, hazardReport, options = {}) {
     formulaName: `${saju.seun.ko}년(${saju.seun.hanja}) 맞춤 액땜 ${orderedPrescriptions.length}첩 처방`,
     formulaSubtitle: `자네에게 걸린 ${coreNames} 기운을 한꺼번에 달래는 첩약일세.`,
     lotNumber,
+    validityPeriod: '처방일로부터 1년',
     options: { packSize, budget, outdoor, avoidNeedles, pace: schedule.pace },
     prescriptions: orderedPrescriptions,
     schedule,
     coverage,
     estimatedDurationText: schedule.totalDurationText,
-    alternatives: remaining.slice(0, 6).map((r) => ({
+    alternatives: remaining.slice(0, 10).map((r) => ({
       ...r,
       effort: getRemedyEffort(r),
-      valence: Object.keys(r.covers).length,
-      valenceLabel: `${Object.keys(r.covers).length}가지 액땜 겸용`
+      valence: Object.keys(r.covers).length
     }))
   };
 }

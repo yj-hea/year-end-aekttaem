@@ -17,8 +17,8 @@ function parseArgs(argv) {
     calendar: 'solar',
     isLeap: false,
     unknownTime: false,
-    year: 2026,
-    pack: 4,
+    year: 2027,
+    pack: 'auto',
     pace: 'relaxed',
     budget: 'any',
     outdoor: 'any',
@@ -37,7 +37,10 @@ function parseArgs(argv) {
     else if (a === '--leap') args.isLeap = true;
     else if (a === '--unknown-time') args.unknownTime = true;
     else if (a === '--year' || a === '-y') args.year = Number(argv[++i]);
-    else if (a === '--pack' || a === '-p') args.pack = Number(argv[++i]);
+    else if (a === '--pack' || a === '-p') {
+      const v = argv[++i];
+      args.pack = v === 'auto' || v === 'extra' ? v : Number(v);
+    }
     else if (a === '--pace') args.pace = argv[++i];
     else if (a === '--budget') args.budget = argv[++i];
     else if (a === '--outdoor') args.outdoor = argv[++i];
@@ -61,8 +64,8 @@ function printHelp() {
       --unknown-time       태어난 시각 모름
       --lunar              음력 생일 입력
       --leap               음력 윤달 여부
-  -y, --year YYYY          볼 연도 (기본: 2026)
-  -p, --pack 3|4|5         첩 수 (기본: 4첩)
+  -y, --year YYYY          볼 연도 (기본: 2027 정미년, 자유 지정)
+  -p, --pack auto|extra|N  첩 수 (기본: auto 최소 효율)
       --pace relaxed|weekend|month|oneday  일정 페이스 (기본: relaxed 하루 1첩)
       --budget free|low|any   주머니 사정 (기본: any)
       --outdoor home|nearby|any  움직일 형편 (기본: any)
@@ -118,7 +121,7 @@ function printConsoleReport(result) {
   const core = hazards.coreHazards;
 
   console.log('\n══════════════════════════════════════════════════════════════════');
-  console.log(` 🏮 액제당(厄除堂) 한약방 처방전  [${vaccine.lotNumber}]`);
+  console.log(` 🏮 액제당(厄除堂) 한약방 처방전  [${vaccine.lotNumber}] · 유효기간: 1년`);
   console.log('══════════════════════════════════════════════════════════════════');
   console.log(
     ` 손님 사주 : [시] ${p.hour ? p.hour.hanja : '미상'}  [일] ${p.day.hanja}  [월] ${p.month.hanja}  [년] ${p.year.hanja}  ×  [${saju.meta.targetYear}] ${saju.seun.hanja} (${saju.meta.zodiac}띠)`
@@ -142,7 +145,7 @@ function printConsoleReport(result) {
     console.log(` ▸ ${session.title}`);
     for (const rx of session.items) {
       const tags = rx.matchedHazards.slice(0, 3).map((m) => `${m.shortName} ${m.effPct}%`).join(' · ');
-      console.log(`   • ${rx.name}  (${rx.vaccineCode} · ${rx.costLabel} · 약 ${rx.durationMin}분)`);
+      console.log(`   • ${rx.name}  (${rx.vaccineCode} · ${rx.tradition} · ${rx.costLabel} · 약 ${rx.durationMin}분)`);
       console.log(`     달래는 탈: ${tags}`);
       console.log(`     처방: “${rx.mulsangWhy}”`);
     }
@@ -164,9 +167,9 @@ async function interactivePrompt() {
       isLeap = leapAns === 'y';
     }
     const timeStr = (await rl.question('3. 태어난 시각은 아나? (예: 14:30, 모르면 그냥 엔터): ')).trim();
-    const yearStr = (await rl.question('4. 어느 해 운을 볼까? (기본 2026 병오년, 2027도 가능): ')).trim();
-    const packStr = (await rl.question('5. 몇 첩 지어줄까? [3: 가볍게 / 4: 알맞게(기본) / 5: 든든히]: ')).trim();
-    const needleAns = (await rl.question('6. 헌혈이나 침 같은 바늘은 질색인가? [y/N]: ')).trim().toLowerCase();
+    const yearStr = (await rl.question('4. 어느 해 운을 볼까요? (기본 2027 정미년, 다른 연도 입력 가능): ')).trim();
+    const packStr = (await rl.question('5. 처방 분량은요? [1: 꼭 필요한 만큼(기본) / 2: 조금 더 든든히]: ')).trim();
+    const needleAns = (await rl.question('6. 헌혈·침·주사(바늘)는 빼드릴까요? [y/N]: ')).trim().toLowerCase();
 
     return {
       birth: birthStr || '1993-08-15',
@@ -174,8 +177,8 @@ async function interactivePrompt() {
       isLeap,
       time: timeStr || null,
       unknownTime: !timeStr,
-      year: yearStr ? Number(yearStr) : 2026,
-      pack: [3, 4, 5].includes(Number(packStr)) ? Number(packStr) : 4,
+      year: yearStr ? Number(yearStr) : 2027,
+      pack: packStr === '2' ? 'extra' : 'auto',
       pace: 'relaxed',
       budget: 'any',
       outdoor: 'any',

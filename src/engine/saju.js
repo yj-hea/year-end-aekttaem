@@ -179,7 +179,7 @@ function enrichPillar(gz, dayStemIdx, position, isDay = false) {
  * @param {number} [input.minute=0] 출생 분 (0~59)
  * @param {boolean} [input.unknownTime=false] 태어난 시간 모름
  * @param {boolean} [input.useKoreanSolarTime=true] 한국 태양시(-30분) 보정 여부
- * @param {number} [input.targetYear=2026] 분석 대상 세운 연도 (기본 2026 병오년)
+ * @param {number} [input.targetYear=2027] 분석 대상 세운 연도 (기본 2027 정미년)
  * @param {'M'|'F'|'N'} [input.gender='N'] 성별 (선택)
  */
 export function calculateSaju(input) {
@@ -193,7 +193,7 @@ export function calculateSaju(input) {
     minute = 0,
     unknownTime = false,
     useKoreanSolarTime = true,
-    targetYear = 2026,
+    targetYear = 2027,
     gender = 'N'
   } = input;
 

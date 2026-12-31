@@ -8,7 +8,7 @@ import {
   solarToLunar,
   getYearSolarTerms
 } from '../src/engine/calendar.js';
-import { runFullDiagnosis, REMEDY_CATALOG } from '../src/engine/index.js';
+import { runFullDiagnosis, buildVaccinationSchedule, REMEDY_CATALOG } from '../src/engine/index.js';
 import { createServer } from '../src/server.js';
 
 test('천문 만세력: 기준일 60갑자 일주 및 연주 정확성', () => {
@@ -61,22 +61,37 @@ test('세운 상호작용: 1995 을해생 2026 눌삼재 및 1984 갑자생 자�
   assert.equal(hasJaOChung, true);
 });
 
-test('혼합백신 최적화: 핵심 탈 2~4개 엄선 및 제약조건(공짜·집콕·바늘제외) 준수', () => {
-  const birth = { year: 1990, month: 6, day: 18, hour: 12, minute: 10, targetYear: 2026 };
+test('혼합백신 최적화: 자동 최소 Set Cover(2~3첩), 55종 전통/현대 구분 및 제약조건 준수', () => {
+  const birth = { year: 1990, month: 6, day: 18, hour: 12, minute: 10 }; // 기본 내년(2027 정미년)
 
-  // 표준 4첩 처방 & 핵심 탈 2~4개 엄선 & 풍부한 액땜 행동 카탈로그 확인
-  assert.ok(REMEDY_CATALOG.length >= 45, '액땜 행동 카탈로그가 45종 이상이어야 함');
-  const standard = runFullDiagnosis(birth, { packSize: 4, budget: 'any', outdoor: 'any', avoidNeedles: false });
+  assert.ok(REMEDY_CATALOG.length >= 55, '액땜 행동 카탈로그가 55종 이상이어야 함');
   assert.ok(
-    standard.hazards.coreHazards.length >= 2 && standard.hazards.coreHazards.length <= 4,
-    '핵심 탈은 2~4개로 엄선되어야 함'
+    REMEDY_CATALOG.every((r) => r.tradition === '전통 비방' || r.tradition === '현대 신방'),
+    '모든 처방에 전통 비방/현대 신방 구분이 있어야 함'
   );
-  assert.equal(standard.vaccine.prescriptions.length, 4);
-  assert.ok(standard.vaccine.coverage.coreProtectionPct >= 80, '표준 4첩은 핵심 탈 80% 이상 방어해야 함');
+  for (const id of ['bumper_car_bump', 'soft_mat_fall', 'candle_blow_out', 'paper_house_water', 'hard_puzzle_fail', 'game_graceful_loss', 'delete_unused_files']) {
+    assert.ok(REMEDY_CATALOG.some((r) => r.id === id), `신규 현대 신방(${id})이 포함되어야 함`);
+  }
 
-  // 집콕 + 공짜 + 바늘 제외 제약
-  const homeFree = runFullDiagnosis(birth, { packSize: 4, budget: 'free', outdoor: 'home', avoidNeedles: true });
-  assert.equal(homeFree.vaccine.prescriptions.length, 4);
+  // 기본 내년(2027) + 자동 최소 효율 처방 (2~3첩으로 압축!)
+  const autoRes = runFullDiagnosis(birth);
+  assert.equal(autoRes.saju.meta.targetYear, 2027);
+  assert.equal(autoRes.saju.seun.hanja, '丁未');
+  assert.ok(autoRes.hazards.coreHazards.length >= 2 && autoRes.hazards.coreHazards.length <= 4);
+  assert.ok(
+    autoRes.vaccine.prescriptions.length >= 2 && autoRes.vaccine.prescriptions.length <= 3,
+    `자동 최소 처방은 2~3첩이어야 함 (실제: ${autoRes.vaccine.prescriptions.length})`
+  );
+  assert.ok(autoRes.vaccine.coverage.coreProtectionPct >= 75, '자동 최소 처방도 핵심 탈 75% 이상 커버해야 함');
+  assert.equal(autoRes.vaccine.validityPeriod, '처방일로부터 1년');
+
+  // 집콕 + 공짜 + 바늘 제외 제약 (다른 연도 2029 자유 지정)
+  const homeFree = runFullDiagnosis(
+    { ...birth, targetYear: 2029 },
+    { packSize: 'auto', budget: 'free', outdoor: 'home', avoidNeedles: true }
+  );
+  assert.equal(homeFree.saju.seun.hanja, '己酉');
+  assert.ok(homeFree.vaccine.prescriptions.length >= 2);
   for (const rx of homeFree.vaccine.prescriptions) {
     assert.equal(rx.costLevel, 'free');
     assert.equal(rx.locationLevel, 'home');
@@ -104,10 +119,15 @@ test('분할 접종 스케줄러: 기본 하루 1개 분산 및 주말 이틀 �
     );
   }
 
-  // 하루 집중(oneday): 경고 안내 생성 확인
-  const oneday = runFullDiagnosis(birth, { packSize: 5, pace: 'oneday' });
-  assert.equal(oneday.vaccine.schedule.sessionCount, 1);
-  assert.ok(oneday.vaccine.schedule.warnings.length >= 1);
+  // 하루 몰아치기(oneday): 헌혈 + 목욕탕 상충 시 안전 경고 생성 확인
+  const blood = REMEDY_CATALOG.find((r) => r.id === 'blood_donation');
+  const bath = REMEDY_CATALOG.find((r) => r.id === 'public_bath_cold');
+  const conflictSchedule = buildVaccinationSchedule([blood, bath], 'oneday');
+  assert.equal(conflictSchedule.sessionCount, 1);
+  assert.ok(conflictSchedule.warnings.length >= 1, '헌혈과 목욕탕 같은 날 배치 시 경고 발생해야 함');
+
+  const splitWeekend = buildVaccinationSchedule([blood, bath], 'weekend');
+  assert.equal(splitWeekend.sessionCount, 2, '주말 이틀 분할 시 헌혈과 목욕탕은 서로 다른 날로 분리');
 });
 
 test('태어난 시간 모름 및 음력 입력 처리', () => {
@@ -122,7 +142,7 @@ test('태어난 시간 모름 및 음력 입력 처리', () => {
   });
   assert.equal(res.saju.pillars.hour, null);
   assert.ok(res.hazards.coreHazards.length >= 2 && res.hazards.coreHazards.length <= 4);
-  assert.equal(res.vaccine.prescriptions.length, 4);
+  assert.ok(res.vaccine.prescriptions.length >= 2 && res.vaccine.prescriptions.length <= 4);
 });
 
 test('HTTP 서버: 정적 파일·엔진 모듈 및 /api/diagnose 정상 응답', async () => {

@@ -25,7 +25,7 @@
           </div>
         </div>
         <div class="header-stamp-note">
-          <span class="pill-badge">2026 병오년(丙午) 진맥</span>
+          <span class="pill-badge">2027 정미년(丁未) 미리 막기</span>
           <span class="pill-badge pill-subtle">양력·음력 만세력</span>
         </div>
       </div>
@@ -55,13 +55,16 @@
             </div>
 
             <div class="field">
-              <label for="target-year">어느 해 운을 볼까요?</label>
-              <select id="target-year" name="targetYear">
-                <option value="2026" selected>2026년 병오년 (丙午) 볼게요</option>
-                <option value="2027">2027년 정미년 (丁未) 미리 볼게요</option>
-                <option value="2025">2025년 을사년 (乙巳) 볼게요</option>
-                <option value="2028">2028년 무신년 (戊申) 미리 볼게요</option>
-              </select>
+              <label for="target-year">어느 해 운을 볼까요? <span class="muted">(연도 자유 입력)</span></label>
+              <div class="year-picker-row">
+                <input id="target-year" name="targetYear" type="number" min="1950" max="2050" value="2027" required />
+                <span id="target-year-ganji" class="ganji-pill">정미년 (丁未)</span>
+              </div>
+              <div class="quick-year-row">
+                <button type="button" class="btn-mini-year" data-year="2027">2027 내년</button>
+                <button type="button" class="btn-mini-year" data-year="2026">2026 올해</button>
+                <button type="button" class="btn-mini-year" data-year="2028">2028년</button>
+              </div>
             </div>
 
             <div class="field">
@@ -131,9 +134,8 @@
             <div class="opt-group">
               <span class="opt-title">처방 분량</span>
               <div class="chip-row" data-opt="packSize">
-                <button type="button" class="opt-chip" data-val="3">가볍게 3첩으로 할게요</button>
-                <button type="button" class="opt-chip active" data-val="4">적당히 4첩으로 할게요</button>
-                <button type="button" class="opt-chip" data-val="5">든든히 5첩으로 할게요</button>
+                <button type="button" class="opt-chip active" data-val="auto">꼭 필요한 만큼만 할게요</button>
+                <button type="button" class="opt-chip" data-val="extra">조금 더 든든히 할게요</button>
               </div>
             </div>
             <div class="opt-group">

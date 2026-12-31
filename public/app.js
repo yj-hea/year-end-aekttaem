@@ -3,6 +3,7 @@
  */
 
 import {
+  yearToGanZhi,
   runFullDiagnosis,
   computeCoverage,
   buildVaccinationSchedule,
@@ -14,14 +15,14 @@ import {
   HAZARD_MAP
 } from './engine/index.js';
 
-const STORAGE_KEY = 'year-end-aekttaem-progress-v3';
+const STORAGE_KEY = 'year-end-aekttaem-progress-v4';
 
 const state = {
   birthInput: null,
   userName: '',
   options: {
     pace: 'relaxed',
-    packSize: 4,
+    packSize: 'auto',
     budget: 'any',
     outdoor: 'any',
     avoidNeedles: false
@@ -43,7 +44,7 @@ const PRESETS = {
     timeMode: 'exact',
     hour: 12,
     minute: 10,
-    targetYear: 2026
+    targetYear: 2027
   },
   '1995': {
     userName: '이삼재',
@@ -55,7 +56,7 @@ const PRESETS = {
     timeMode: 'exact',
     hour: 16,
     minute: 40,
-    targetYear: 2026
+    targetYear: 2027
   },
   '1984': {
     userName: '박갑자',
@@ -67,7 +68,7 @@ const PRESETS = {
     timeMode: 'exact',
     hour: 0,
     minute: 20,
-    targetYear: 2026
+    targetYear: 2027
   }
 };
 
@@ -75,6 +76,7 @@ const el = {
   form: document.getElementById('intake-form'),
   userName: document.getElementById('user-name'),
   targetYear: document.getElementById('target-year'),
+  targetYearGanji: document.getElementById('target-year-ganji'),
   birthYear: document.getElementById('birth-year'),
   birthMonth: document.getElementById('birth-month'),
   birthDay: document.getElementById('birth-day'),
@@ -164,7 +166,25 @@ function syncOptionChipUI(container) {
   });
 }
 
+function updateTargetYearGanji() {
+  const y = Number(el.targetYear.value);
+  if (y >= 1900 && y <= 2100) {
+    const gz = yearToGanZhi(y);
+    el.targetYearGanji.textContent = `${gz.ko}년 (${gz.hanja})`;
+  } else {
+    el.targetYearGanji.textContent = '연도 확인';
+  }
+}
+
 function bindIntakeEvents() {
+  el.targetYear.addEventListener('input', updateTargetYearGanji);
+  document.querySelectorAll('[data-year]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      el.targetYear.value = btn.dataset.year;
+      updateTargetYearGanji();
+    });
+  });
+
   el.form.querySelectorAll('input[name="calendar"]').forEach((radio) => {
     radio.addEventListener('change', () => {
       const isLunar = radio.value === 'lunar' && radio.checked;
@@ -182,8 +202,7 @@ function bindIntakeEvents() {
   el.form.querySelectorAll('.chip-row .opt-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       const optName = btn.parentElement.dataset.opt;
-      const val = optName === 'packSize' ? Number(btn.dataset.val) : btn.dataset.val;
-      state.options[optName] = val;
+      state.options[optName] = btn.dataset.val;
       syncOptionChipUI(el.form);
       if (state.diagnosis) {
         recomputePrescription();
@@ -204,6 +223,7 @@ function bindIntakeEvents() {
       if (!p) return;
       el.userName.value = p.userName;
       el.targetYear.value = String(p.targetYear);
+      updateTargetYearGanji();
       el.birthYear.value = p.year;
       el.birthMonth.value = p.month;
       el.birthDay.value = p.day;
@@ -470,9 +490,8 @@ function renderLiveFilterBar() {
     <div class="opt-group">
       <span class="opt-title">처방 분량</span>
       <div class="chip-row" data-opt="packSize">
-        <button type="button" class="opt-chip" data-val="3">3첩으로 할게요</button>
-        <button type="button" class="opt-chip" data-val="4">4첩으로 할게요</button>
-        <button type="button" class="opt-chip" data-val="5">5첩으로 할게요</button>
+        <button type="button" class="opt-chip" data-val="auto">꼭 필요한 만큼만 할게요</button>
+        <button type="button" class="opt-chip" data-val="extra">조금 더 든든히 할게요</button>
       </div>
     </div>
     <div class="opt-group">
@@ -502,7 +521,7 @@ function renderLiveFilterBar() {
   el.liveFilterBar.querySelectorAll('.chip-row .opt-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       const optName = btn.parentElement.dataset.opt;
-      state.options[optName] = optName === 'packSize' ? Number(btn.dataset.val) : btn.dataset.val;
+      state.options[optName] = btn.dataset.val;
       if (optName === 'pace') {
         syncOptionChipUI(el.form);
         syncOptionChipUI(el.liveFilterBar);
@@ -598,6 +617,7 @@ function renderPrescriptionSection() {
                   <div class="rx-meta-row">
                     <span class="time-badge">${escapeHtml(rx.scheduleLabel || rx.timeLabel)}</span>
                     <span class="code-badge">${escapeHtml(rx.vaccineCode)}</span>
+                    <span class="tradition-badge ${rx.tradition === '현대 신방' ? 'is-modern' : ''}">${escapeHtml(rx.tradition || '현대 신방')}</span>
                     <span class="effort-badge">${escapeHtml(rx.effort.label)}</span>
                   </div>
                   <h3 class="rx-title">${escapeHtml(rx.name)}</h3>
@@ -639,7 +659,7 @@ function renderPrescriptionSection() {
                                 .map(
                                   (c) => `
                                   <button type="button" class="swap-opt-btn" data-action="swap-pick" data-old-id="${rx.id}" data-new-id="${c.id}">
-                                    <strong>${escapeHtml(c.shortName)}</strong><br />
+                                    <strong>${escapeHtml(c.shortName)}</strong> <span class="muted">(${escapeHtml(c.tradition || '현대 신방')})</span><br />
                                     <span class="muted">${escapeHtml(c.costLabel)} · ${escapeHtml(c.locationLabel)} · 약 ${c.durationMin}분</span>
                                   </button>
                                 `
@@ -802,7 +822,11 @@ function renderCertificate() {
   const totalCount = scheduledItems.length;
   const isStamped = totalCount > 0 && doneCount >= Math.ceil(totalCount * 0.6);
   const displayName = state.userName || `${saju.pillars.day.hanja}(${saju.pillars.day.ko}) 일주 손님`;
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const today = new Date();
+  const todayStr = today.toISOString().slice(0, 10);
+  const nextYearDate = new Date(today);
+  nextYearDate.setFullYear(today.getFullYear() + 1);
+  const validUntilStr = nextYearDate.toISOString().slice(0, 10);
 
   const mappingRows = coreHazards
     .map((h) => {
@@ -830,8 +854,8 @@ function renderCertificate() {
     <div class="cert-meta-grid">
       <div><span class="cm-lbl">손님 성함</span><strong>${escapeHtml(displayName)}</strong></div>
       <div><span class="cm-lbl">사주 (일주 / 띠)</span><strong>${saju.pillars.day.hanja}(${saju.pillars.day.ko}) 일주 · ${saju.meta.zodiac}띠</strong></div>
-      <div><span class="cm-lbl">해당 해 / 페이스</span><strong>${saju.meta.targetYear}년 ${saju.seun.hanja} · ${escapeHtml(schedule.paceShortLabel)}</strong></div>
-      <div><span class="cm-lbl">실천 현황</span><strong>${totalCount}첩 중 ${doneCount}첩 완료</strong></div>
+      <div><span class="cm-lbl">대응 운세</span><strong>${saju.meta.targetYear}년 ${saju.seun.hanja}(${saju.seun.ko})</strong></div>
+      <div><span class="cm-lbl">약효 유효기간</span><strong>처방일로부터 1년 (~${validUntilStr})</strong></div>
     </div>
 
     <div class="cert-map-box">
@@ -885,6 +909,7 @@ function buildMarkdownExport() {
     `# 액제당(厄除堂) 한약방 처방전`,
     `- **손님**: ${state.userName || `${p.day.hanja} 일주`} (${saju.meta.zodiac}띠)`,
     `- **처방**: ${vaccine.formulaName} (\`${vaccine.lotNumber}\`)`,
+    `- **유효기간**: ${vaccine.validityPeriod || '처방일로부터 1년'}`,
     `- **일정 페이스**: ${schedule.paceLabel} (하루 최대 ${schedule.maxDayDurationText})`,
     `- **사주**: 시주 ${p.hour ? p.hour.hanja : '미상'} | 일주 ${p.day.hanja} | 월주 ${p.month.hanja} | 년주 ${p.year.hanja} × ${saju.meta.targetYear} 세운 ${saju.seun.hanja}`,
     '',
@@ -989,4 +1014,5 @@ function buildIcsExport() {
 }
 
 initShichenSelect();
+updateTargetYearGanji();
 bindIntakeEvents();
